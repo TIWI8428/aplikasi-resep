@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Katalog Resep{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2 class="auth-title">Masuk</h2>
+        
+        <form method="POST" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Masuk</button>
+        </form>
+        
+        <p class="auth-switch">
+            Belum punya akun? <a href="{{ url_for('register') }}">Daftar di sini</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Katalog Resep{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <!-- Profile Update Section -->
+    <div class="profile-update-section">
+        <div class="profile-update-card">
+            <h2 class="page-title">Profile Saya</h2>
+
+            <!-- Username Edit Form -->
+            <form method="POST" class="profile-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" value="{{ session.username }}" required class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Username</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User's Recipes Section -->
+    <div class="user-recipes-section">
+        <h3 class="section-title">Resep Saya ({{ user_recipes|length }})</h3>
+
+        {% if user_recipes %}
+            <div class="profile-recipes-grid">
+                {% for recipe in user_recipes %}
+                <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}" class="recipe-card-link">
+                    <div class="recipe-card">
+                        {% if recipe.image %}
+                            <div class="recipe-image">
+                                <img src="{{ url_for('uploaded_file', filename=recipe.image) }}" alt="{{ recipe.name }}" onerror="this.style.display='none'">
+                            </div>
+                        {% endif %}
+
+                        <!-- Recipe Actions Dropdown in Image Area -->
+                        <div class="recipe-actions-dropdown">
+                            <button class="dropdown-trigger" onclick="toggleDropdown(event, 'dropdown-{{ recipe.id }}')">
+                                <span>⋯</span>
+                            </button>
+                            <div class="dropdown-menu" id="dropdown-{{ recipe.id }}">
+                                <a href="{{ url_for('edit_recipe', recipe_id=recipe.id) }}" class="dropdown-item">
+                                    <span class="dropdown-icon">✏️</span>
+                                    Edit
+                                </a>
+                                <form method="POST" action="{{ url_for('delete_recipe', recipe_id=recipe.id) }}" class="dropdown-form" onsubmit="return confirm('Apakah Anda yakin ingin menghapus resep ini?')">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                    <button type="submit" class="dropdown-item dropdown-delete">
+                                        <span class="dropdown-icon">🗑️</span>
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">{{ recipe.name }}</h3>
+                            <p class="recipe-author">Oleh: {{ recipe.author }}</p>
+
+                            <div class="recipe-ingredients">
+                                <h4>Bahan-bahan:</h4>
+                                <ul>
+                                    {% for ingredient in recipe.ingredients[:6] %}
+                                        <li>{{ ingredient }}</li>
+                                    {% endfor %}
+                                    {% if recipe.ingredients|length > 6 %}
+                                        <li><em>... dan {{ recipe.ingredients|length - 6 }} bahan lainnya</em></li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+
+                            <div class="recipe-steps">
+                                <h4>Langkah-langkah:</h4>
+                                <ol>
+                                    {% for step in recipe.steps[:3] %}
+                                        <li>{{ step }}</li>
+                                    {% endfor %}
+                                    {% if recipe.steps|length > 3 %}
+                                        <li><em>... dan {{ recipe.steps|length - 3 }} langkah lainnya</em></li>
+                                    {% endif %}
+                                </ol>
+                            </div>
+
+                            <div class="recipe-meta">
+                                <small>Ditambahkan: {{ recipe.created_at.split('T')[0] }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Belum ada resep</h3>
+                <p>Anda belum menambahkan resep apapun.</p>
+                <a href="{{ url_for('add_recipe') }}" class="btn btn-primary">Tambah Resep Pertama</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

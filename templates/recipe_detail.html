@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.name }} - Katalog Resep{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="recipe-detail-container">
+        <div class="recipe-detail-card">
+            <!-- Title -->
+            <div class="recipe-detail-title-section">
+                <h1 class="recipe-detail-title">{{ recipe.name }}</h1>
+            </div>
+
+            <!-- Image -->
+            {% if recipe.image %}
+            <div class="recipe-detail-image">
+                <img src="{{ url_for('uploaded_file', filename=recipe.image) }}" alt="{{ recipe.name }}" onerror="this.style.display='none'">
+            </div>
+            {% endif %}
+
+            <!-- Meta Information -->
+            <div class="recipe-detail-meta">
+                <span class="recipe-author">Oleh: {{ recipe.author }}</span>
+                <span class="recipe-date">Ditambahkan: {{ recipe.created_at.split('T')[0] }}</span>
+            </div>
+
+            <!-- Ingredients Section -->
+            <div class="recipe-section">
+                <h3>Bahan-bahan:</h3>
+                <ul class="ingredients-list">
+                    {% for ingredient in recipe.ingredients %}
+                        <li>{{ ingredient }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Steps Section -->
+            <div class="recipe-section">
+                <h3>Langkah-langkah:</h3>
+                <ol class="steps-list">
+                    {% for step in recipe.steps %}
+                        <li>{{ step }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+
+            <!-- Back Button -->
+            <div class="recipe-detail-back">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">← Kembali ke Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

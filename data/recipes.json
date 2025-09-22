@@ -1,0 +1,80 @@
+[
+  {
+    "id": "a5476882-5f88-4267-bf64-e05c7d62f958",
+    "name": "Topokki kue beras makanan korea",
+    "image": "2bfeec545d434bc08e67972a22107f19_topoki.webp",
+    "ingredients": [
+      "500 gram tepung beras",
+      "100 gram tepung tapioka",
+      "1 sendok garam",
+      "Secukupnya minyak wijen / minyak kelapa",
+      "Bumbu Tteokbokki",
+      "300 gram Gochujang (saya merk Kikkoman-Halal)",
+      "1 sendok bubuk cabai Gochugaru (tidak pakai juga masih tetap enak)",
+      "1/2 bulat bawang bombai",
+      "3 siung bawang putih",
+      "Secukupnya garam",
+      "Secukupnya penyedap rasa",
+      "Secukupnya biji wijen (opsional)"
+    ],
+    "steps": [
+      "Sangrai tepung beras 15 menit atau sampai terasa ringan",
+      "Campurkan tepung beras dan garam",
+      "Didihkan air dan campurkan ke tepung beras",
+      "Masukan tepung tapioka sedikit demi sedikit sampai tercampur rata",
+      "Siapkan alas untuk membentuk teok dan olesi alas dengan minyak wijen/minyak kelapa",
+      "Bentuk memanjang adonan sekitar 15cm dan sisa adonan jadikan beberapa bagian",
+      "Didihkan air dan masukan teok sampai mengambang dan tiriskan",
+      "Potong teok kurang lebih 4cm. Teok sudah jadi.",
+      "Blender atau chopper bawang bombay dan bawang putih lalu tumis sampai harum",
+      "Masukan bumbu gochujang dan gochugaru, tambahkan air sedikit",
+      "Masukan garam dan penyedap rasa, tes rasa, jika sudah pas masukan teok",
+      "Hidangkan dengan ditaburi biji wijen"
+    ],
+    "author": "Tiwi Pratio",
+    "author_id": "26177443-4d33-41c3-9e38-c144097704b8",
+    "created_at": "2025-09-22T04:10:07.997203"
+  },
+  {
+    "id": "0ae534fb-1b37-4751-9391-8b26b096d8cf",
+    "name": "testing",
+    "image": "00e5c8ecfccf472f93c71a013d77eae5_Bubur_Pulut_Hitam.jpg",
+    "ingredients": [
+      "ayam"
+    ],
+    "steps": [
+      "sangat mudah di buat"
+    ],
+    "author": "Tiwi Pratio",
+    "author_id": "26177443-4d33-41c3-9e38-c144097704b8",
+    "created_at": "2025-09-22T04:25:09.026660"
+  },
+  {
+    "id": "c149ef8e-6489-4a17-9d02-3183885459a0",
+    "name": "testing",
+    "image": "a5b4990f18ef4828bccaaa94b5c75731_Bubur_Manado_ala_Gorontalo.jpg",
+    "ingredients": [
+      "ayam"
+    ],
+    "steps": [
+      "qwertyt"
+    ],
+    "author": "Tiwi Pratio",
+    "author_id": "26177443-4d33-41c3-9e38-c144097704b8",
+    "created_at": "2025-09-22T04:30:51.540445"
+  },
+  {
+    "id": "fe37fa66-1a1a-4d2b-9620-8ff041ef3c38",
+    "name": "coba coba",
+    "image": "",
+    "ingredients": [
+      "perasaan"
+    ],
+    "steps": [
+      "hati hati"
+    ],
+    "author": "pioo",
+    "author_id": "c9a7f896-c667-478c-ad0e-c1e68592f4e4",
+    "created_at": "2025-09-22T07:39:45.425575"
+  }
+]
